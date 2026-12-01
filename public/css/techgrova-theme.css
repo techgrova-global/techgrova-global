@@ -1466,7 +1466,7 @@ body {
     margin-bottom: 12px !important;
   }
   .hero-section .dis-flex .left-box p,
-  .hero-section p {
+  .hero-section .header-left-content p {
     font-size: 15px !important;
     line-height: 1.65 !important;
     color: rgba(241, 245, 249, 0.86) !important;
@@ -1522,11 +1522,23 @@ body {
     flex-basis: 100% !important;
     width: 100% !important;
     max-width: 100% !important;
-    margin-top: 4px !important;
+    margin-top: 48px !important;
+  }
+  .hero-section.for-about-section .header-right-image {
+    margin-top: 8px !important;
   }
   .hero-section .right-box .card-box {
     width: 100% !important;
     max-width: 100% !important;
+  }
+  .hero-section .right-box .card-box .card-top p {
+    color: #1e293b !important;
+    font-size: 15px !important;
+    line-height: 1.6 !important;
+  }
+  .hero-section .right-box .card-box .ratings p,
+  .hero-section .right-box .card-box .ratings span {
+    color: #334155 !important;
   }
 }
 
