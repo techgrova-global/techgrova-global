@@ -1,0 +1,23 @@
+{
+  "name": "techgrova-global-app",
+  "version": "2.0.0",
+  "description": "Next.js frontend web application for Techgrova Global engineering services",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start"
+  },
+  "dependencies": {
+    "next": "^16.4.6",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "keywords": [
+    "TechgrovaGlobal",
+    "engineering",
+    "nextjs",
+    "react"
+  ],
+  "author": "",
+  "license": "ISC"
+}
