@@ -11,8 +11,8 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en">
-      <head>
+    <html lang="en" suppressHydrationWarning>
+      <head suppressHydrationWarning>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link
@@ -20,12 +20,12 @@ export default function RootLayout({ children }) {
           rel="stylesheet"
         />
         {/* Global Base Stylesheets */}
-        <link rel="stylesheet" href="/css/form-county.css" />
-        <link rel="stylesheet" href="/css/glide.core.css" />
-        <link rel="stylesheet" href="/css/menu-v9.css" />
-        <link rel="stylesheet" href="/css/nice-select2.css" />
-        <link rel="stylesheet" href="/css/footer.css" />
-        <link rel="stylesheet" href="/css/dev-style.css" />
+        <link rel="stylesheet" href="/css/form-county.css" precedence="default" />
+        <link rel="stylesheet" href="/css/glide.core.css" precedence="default" />
+        <link rel="stylesheet" href="/css/menu-v9.css" precedence="default" />
+        <link rel="stylesheet" href="/css/nice-select2.css" precedence="default" />
+        <link rel="stylesheet" href="/css/footer.css" precedence="default" />
+        <link rel="stylesheet" href="/css/dev-style.css" precedence="default" />
       </head>
       <body className="home">{children}</body>
     </html>

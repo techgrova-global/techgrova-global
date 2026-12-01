@@ -166,7 +166,7 @@
   const triggers = $$('.trigger');
   const panels = $$('.panel');
   let openPanel = null, hoverTimer = null, closeTimer = null;
-  const MOBILE = window.matchMedia('(max-width:960px)');
+  const MOBILE = window.matchMedia('(max-width:992px)');
 
   function showPanel(id){
     if(MOBILE.matches) return;
@@ -248,7 +248,9 @@
   function cmdkClose(){
     if (!cmdk) return;
     cmdk.classList.remove('is-on');
-    document.body.style.overflow = '';
+    if (!drawer || !drawer.classList.contains('is-on')) {
+      document.body.style.overflow = '';
+    }
     cActive = -1;
   }
   function score(it, q){
@@ -333,10 +335,20 @@
   }
   const cmdkCloser = $('[data-cmdk-close]');
   if (cmdkCloser) cmdkCloser.addEventListener('click', cmdkClose);
+  const cmdkEscBtn = $('.cmdk__esc');
+  if (cmdkEscBtn) cmdkEscBtn.addEventListener('click', cmdkClose);
   const st = $('#search-trigger');
   if (st) {
     st.addEventListener('click', cmdkOpen);
     st.addEventListener('keydown', e => { if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); cmdkOpen(); } });
+  }
+  const mst = $('#mobile-search-trigger');
+  if (mst) {
+    mst.addEventListener('click', () => { drawerHide(); cmdkOpen(); });
+  }
+  const dst = $('#drawer-search-trigger');
+  if (dst) {
+    dst.addEventListener('click', () => { drawerHide(); cmdkOpen(); });
   }
   document.addEventListener('keydown', e => {
     if((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k'){ 
@@ -362,6 +374,16 @@
   if (hamb) hamb.addEventListener('click', () => (drawer && drawer.classList.contains('is-on')) ? drawerHide() : drawerOpen());
   if (drawerClose) drawerClose.addEventListener('click', drawerHide);
   if (drawerOv) drawerOv.addEventListener('click', drawerHide);
+  if (drawer) {
+    drawer.querySelectorAll('a[href]').forEach(link => {
+      link.addEventListener('click', drawerHide);
+    });
+  }
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && drawer && drawer.classList.contains('is-on')) {
+      drawerHide();
+    }
+  });
 
   $$('.acc').forEach(acc => {
       acc.addEventListener('click', () => {

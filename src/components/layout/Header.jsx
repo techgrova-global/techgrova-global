@@ -51,7 +51,13 @@ export default function Header({ pageData = {}, site = {}, faqs = [], cmsSection
         <span className="circle"><img src="/assets/v6.0/images/index-v10/move-right.svg" alt="" /></span>
       </a>
     </div>
-    <button className="hamb" id="hamb" aria-label="Open menu"
+    <button className="mobile-search-btn" id="mobile-search-trigger" type="button" aria-label="Search">
+      <svg width="18" height="18" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+        <circle cx="7" cy="7" r="5" stroke="currentColor" strokeWidth="1.7"></circle>
+        <path d="M11 11l3 3" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round"></path>
+      </svg>
+    </button>
+    <button className="hamb" id="hamb" type="button" aria-label="Open menu"
       aria-expanded="false"><span></span><span></span><span></span></button>
   </nav>
 
@@ -453,6 +459,15 @@ export default function Header({ pageData = {}, site = {}, faqs = [], cmsSection
       </svg></button>
   </div>
   <div className="drawer__scroll">
+    <div className="drawer__search-wrap">
+      <button type="button" className="drawer__search" id="drawer-search-trigger" aria-label="Search">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <circle cx="7" cy="7" r="5" stroke="currentColor" strokeWidth="1.6"></circle>
+          <path d="M11 11l3 3" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round"></path>
+        </svg>
+        <span>Search services, solutions, roles…</span>
+      </button>
+    </div>
     <button className="acc" data-acc="m-services" aria-expanded="false">Services <svg viewBox="0 0 16 16" fill="none"
         stroke="currentColor" strokeWidth="1.8" strokeLinecap="round">
         <path d="M4 6l4 4 4-4"></path>
